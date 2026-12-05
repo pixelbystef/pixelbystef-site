@@ -148,6 +148,8 @@ function galleryPage(g, favs) {
       watch: (f.preview || f.file).name, poster: f.poster ? `/g/${g.slug}/p/${encodeURIComponent(f.poster)}.jpg` : "",
     })),
     favs,
+    // Where each section starts (photo index), shown as a divider line; no titles.
+    sections: g.chapters?.length ? chapterRanges(g).map((c) => c.from).filter((i) => i > 0) : [],
   };
   const cover = g.cover || g.photos[0]?.id;
   const intro = (g.intro || []).map((p) => `<p>${rich(p)}</p>`).join("");

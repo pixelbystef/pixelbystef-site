@@ -105,6 +105,7 @@ main{padding-block:clamp(20px,3vw,36px) 80px}
 .tile{position:relative;margin:0;background:var(--paper-2);cursor:zoom-in;overflow:hidden;flex-grow:var(--r);flex-basis:calc(var(--r) * var(--rowh));aspect-ratio:var(--r)}
 .tile img{height:100%;object-fit:cover}
 @media (max-width:640px){.grid{gap:6px}}
+hr.sec{border:0;border-top:1px solid var(--line);margin:clamp(36px,5vw,64px) auto;width:min(160px,30%)}
 .tile img{width:100%;transition:transform .5s ease}
 .tile:hover img{transform:scale(1.02)}
 .tile .ov{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;padding:10px;background:linear-gradient(0deg,rgba(29,26,25,.5),rgba(29,26,25,0));opacity:0;transition:opacity .2s ease}
@@ -288,7 +289,9 @@ function tile(i){
 function render(){
   var view = [];
   for (var i = 0; i < P.length; i++) if (!state.favOnly || favs[P[i].id]) view.push(i);
-  $('gallery').innerHTML = view.length ? '<div class="grid">' + view.map(tile).join('') + '</div>'
+  var cuts = state.favOnly ? [] : (G.sections || []), groups = [[]];
+  view.forEach(function(i){ if (cuts.indexOf(i) >= 0 && groups[groups.length-1].length) groups.push([]); groups[groups.length-1].push(i); });
+  $('gallery').innerHTML = view.length ? groups.map(function(g){ return '<div class="grid">' + g.map(tile).join('') + '</div>'; }).join('<hr class="sec">')
     : '<div class="empty"><h3>No favourites yet</h3><p>Tap the heart on any photo and it will show up here.</p></div>';
   state.view = view;
   $('dlLbl').textContent = state.favOnly ? 'Download favourites' : 'Download all';
