@@ -406,7 +406,14 @@ export async function handleGallery(req, env) {
   if (!slug) return Response.redirect(new URL("/", url), 302);
   if (!SLUG_RE.test(slug)) return html(lockPage(null, { missing: true }), 404);
   const g = await loadGallery(env, slug);
-  if (!g) return html(lockPage(null, { missing: true }), 404);
+  if (!g) {
+    // A sneak-peek link whose preview was removed once the full gallery went up: send them to the full one.
+    if (slug.endsWith("-preview")) {
+      const full = slug.slice(0, -8) + "-full";
+      if (await env.GALLERIES.head(`g/${full}/gallery.json`)) return Response.redirect(new URL(`/g/${full}`, url), 302);
+    }
+    return html(lockPage(null, { missing: true }), 404);
+  }
   if (isExpired(g)) return html(lockPage(g, { expired: true }), 410);
 
   const sub = parts[2];
