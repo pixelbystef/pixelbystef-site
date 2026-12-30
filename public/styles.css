@@ -125,8 +125,7 @@ figcaption{margin-top:10px;color:var(--muted)}
 .about .mono{color:var(--muted);margin-bottom:14px}
 .about h2{font-size:clamp(40px,5vw,72px);margin-bottom:24px}
 .about p{margin:0 0 16px;max-width:54ch}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px}
-.facts span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--paper)}
+.about .btn{margin-top:14px}
 .stand{color:var(--muted);margin-top:14px}
 @media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
 

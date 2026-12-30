@@ -354,7 +354,7 @@ FOOTER = '''<footer>
       <div><h4>More</h4><a href="/films">Films</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
       <div><h4>Say hi</h4><a href="https://www.instagram.com/pixelbystef/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@pixelbystef" target="_blank" rel="noopener">YouTube</a><span class="email">pixelbystef@gmail.com</span></div>
     </div>
-    <span class="mono">© 2026 pixelbystef · Stefan Wijaya · Edinburgh · London · wherever</span>
+    <span class="mono">© 2026 pixelbystef · Stefan Wijaya</span>
   </div>
 </footer>'''
 
@@ -409,9 +409,6 @@ def pk(name, price, items, note='', label='Full day' ):
     n = f'<p class="note">{note}</p>' if note else ''
     return f'''<article class="pk"><div class="top"><h3>{name}</h3><div class="price"><small>{label}</small>£{price}</div></div><ul>{lis}</ul>{n}</article>'''
 
-def steps(items):
-    return '<section class="steps wrap"><div class="sec-head"><h2>How it <em>works</em></h2></div><ol>' + ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in items) + '</ol></section>'
-
 def cta(h='Got a date? Let\'s make it a <em>good one.</em>', p="Tell me about you two. Coffee's on me, or a video call if you're far away."):
     return f'<section class="ctaband"><div class="wrap"><h2>{h}</h2><p>{p}</p><a class="btn light" href="/contact">Let\'s chat</a></div></section>'
 
@@ -430,7 +427,7 @@ def gallery(items):
         out.append(f'<figure{cls}>{img(fn, alt)}{c}</figure>')
     return '<section class="pgal wrap"><div class="gal">' + ''.join(out) + '</div></section>'
 
-def phero(eyebrow, h1, lead, section, cta2=('#packages', 'See packages')):
+def phero(h1, lead, section, cta2=('#packages', 'See packages')):
     # full-width photo or looping clip with the text on top (see .vhero CSS)
     fn, alt, cp = P1(section)
     if fn.endswith('.mp4'):  # poster = same name + -poster.jpg
@@ -438,7 +435,7 @@ def phero(eyebrow, h1, lead, section, cta2=('#packages', 'See packages')):
     else:
         media = img(fn, alt, lazy=False)
     return f'''<section class="vhero">{media}<div class="shade"></div>
-  <div class="wrap"><div class="vtext"><p class="mono">{eyebrow}</p><h1>{h1}</h1><p class="lead">{lead}</p>
+  <div class="wrap"><div class="vtext"><h1>{h1}</h1><p class="lead">{lead}</p>
   <div class="cta-row"><a class="btn light" href="/contact">Let's chat</a><a class="btn ghost-light" href="{cta2[0]}">{cta2[1]}</a></div></div></div>
 </section>'''
 
@@ -494,7 +491,6 @@ def build():
     <div><p class="mono">Hi, I'm Stefan</p><h2>Physicist by training. Hopeless <em>romantic</em> by trade.</h2>
       <p>I spent years measuring light in a lab. Now I chase it at golden hour with couples who'd rather be having fun than holding a pose.</p>
       <p>Expect good vibes, a few bad jokes, easy prompts that actually work, and photos that look like stills from your own film.</p>
-      <div class="facts"><span>Photo + film</span><span>Cinema cameras + drone</span><span>Same-day sneak peek</span><span>UK &amp; Europe</span></div>
       <a class="btn ghost" href="/about">Get to know me</a></div>
   </div></section>
   <section class="day" aria-label="A wedding day in scenes">
@@ -521,7 +517,7 @@ def build():
          "Cinematic wedding and couples photographer and videographer based in Edinburgh and London. Photos and films for couples who'd rather laugh than pose.", m, '/')
 
     # ---------- WEDDINGS ----------
-    body = phero('Weddings · photo &amp; film', 'The whole day. The full <em>film.</em>',
+    body = phero('The whole day. The full <em>film.</em>',
                  'From the nervous laughter at prep to the questionable dance moves at midnight, I cover your wedding like a film set, minus the clapperboard.',
                  'weddings.hero', ('#packages', 'See packages'))
     body += ('<section class="wfilms"><div class="wrap"><div class="sec-head"><h2>Wedding <em>films</em></h2>'
@@ -540,14 +536,11 @@ def build():
   <div class="pk-foot"><span>Shorter day? Half-day coverage is available, just ask.</span><span>{TRAVEL}</span></div>
 </div></section>'''
     body += gallery(P('weddings.gallery'))
-    body += steps([('We chat', 'Coffee in Edinburgh or London, or a video call. You tell me about you two and the day you have in mind.'),
-                   ('We plan', 'Moodboard, timeline and locations, built around the best light. I send reminders so you don\'t have to.'),
-                   ('You enjoy it', 'On the day you get on with celebrating. A sneak peek lands within 24 hours, the rest within 4 weeks.')])
     body += cta()
     page('weddings.html', 'Wedding photography & films · pixelbystef', 'Cinematic wedding photography and films in Edinburgh, London, the UK and Europe. Photo from £1,600, film from £1,800.', body, '/weddings', 'wedding-reel-poster.jpg')
 
     # ---------- ELOPEMENTS ----------
-    body = phero('Elopements', 'Just you two. And a very big <em>view.</em>',
+    body = phero('Just you two. And a very big <em>view.</em>',
                  "Skip the seating plan. A Highland loch, Calton Hill at sunrise, a city registry office followed by pints. I'll help you pick the spot, time it for the light, and make it feel like the opening scene of a film.",
                  'elopements.hero')
     body += gallery(P('elopements.gallery'))
@@ -557,18 +550,15 @@ def build():
     body += f'''<section class="packages" id="packages"><div class="wrap">
   <div class="sec-head"><h2>Elopement <em>package</em></h2><p>Everything you need for a small, cinematic day.</p></div>
   <div class="pk-grid">
-  {pk('Elopement', '1,400', [CONSULT, '2-hour engagement shoot', '4-hour cinematic elopement coverage', '300–400 high-res images, formatted for print', '300–400 high-res images, formatted for social media', 'Preview of 10 images within 24 hours', 'Delivered in an online gallery within 4 weeks'], label='Package')}
+  {pk('Elopement', '1,600', [CONSULT, '2-hour engagement shoot', '4-hour cinematic elopement coverage', '300–400 high-res images, formatted for print', '300–400 high-res images, formatted for social media', 'Preview of 10 images within 24 hours', 'Delivered in an online gallery within 4 weeks'], label='Package')}
   </div>
   <div class="pk-foot"><span>Want a film too? Ask me about adding one.</span><span>{TRAVEL}</span></div>
 </div></section>'''
-    body += steps([('We chat', 'Tell me what you\'re dreaming of: mountains, sea, city, or somewhere only you two know.'),
-                   ('We plan', 'Location scouting, timings for the light, the paperwork people, and a backup plan for rain.'),
-                   ('We go', 'Engagement shoot first, then the big day. A sneak peek arrives within 24 hours.')])
     body += cta('Just the two of you? Let\'s make it <em>epic.</em>')
-    page('elopements.html', 'Elopement photography in Scotland & beyond · pixelbystef', 'Cinematic elopement photography in Edinburgh, the Highlands and beyond. Engagement shoot plus 4-hour elopement coverage for £1,400.', body, '/elopements', P1('elopements.hero')[0])
+    page('elopements.html', 'Elopement photography in Scotland & beyond · pixelbystef', 'Cinematic elopement photography in Edinburgh, the Highlands and beyond. Engagement shoot plus 4-hour elopement coverage for £1,600.', body, '/elopements', P1('elopements.hero')[0])
 
     # ---------- PROPOSALS ----------
-    body = phero('Proposals', 'I hide. You ask. We get the <em>reaction.</em>',
+    body = phero('I hide. You ask. We get the <em>reaction.</em>',
                  "Proposals are basically a heist with a happy ending. We plan it together, I play the tourist with a camera, and you get the moment they realise, from start to “YES”.",
                  'proposals.hero')
     body += gallery(P('proposals.gallery'))
@@ -582,14 +572,11 @@ def build():
   </div>
   <div class="pk-foot"><span>{TRAVEL}</span></div>
 </div></section>'''
-    body += steps([('Secret call', 'You tell me the plan (or the lack of one). I help fill the gaps.'),
-                   ('The recce', 'I scout the spot, work out where to hide, and agree the signal with you.'),
-                   ('The YES', 'I capture the moment, then we celebrate with a 2-hour shoot nearby.')])
     body += cta('Planning to pop the <em>question?</em>', "Message me. I'm very good at keeping secrets.")
     page('proposals.html', 'Proposal photography · pixelbystef', 'Secret proposal photography in Edinburgh, London and beyond: planning, the moment, and a 2-hour shoot after. £350.', body, '/proposals', P1('proposals.hero')[0])
 
     # ---------- PRE-WEDDING / COUPLES ----------
-    body = phero('Pre-wedding &amp; couples', 'Main-character energy, on <em>demand.</em>',
+    body = phero('Main-character energy, on <em>demand.</em>',
                  "Pre-wedding shoots, engagements, anniversaries, or “we just want nice photos of us”. We wander somewhere beautiful, I give you daft prompts, you laugh, I shoot, and I film a short movie of it too.",
                  'couples.hero')
     body += gallery(P('couples.gallery'))
@@ -606,9 +593,6 @@ def build():
     body += ('<section class="wfilms"><div class="wrap"><div class="sec-head"><h2>Pre-wedding <em>films</em></h2>'
              '<p>Every session comes with a short film like these.</p></div>' + reels_html('couples.films') +
              '<p class="reels-more"><a class="btn ghost" href="/films">All films</a></p></div></section>' + REEL_JS)
-    body += steps([('We chat', 'Tell me what you love: city, nature, your favourite café, a place that means something.'),
-                   ('We plan', 'Moodboard, outfits, locations and timing for the best light.'),
-                   ('We play', 'Three hours of wandering, laughing and a few daft prompts. Sneak peek within 24 hours.')])
     body += cta('Fancy starring in your own <em>film?</em>')
     page('couples.html', 'Pre-wedding & couples photography · pixelbystef', 'Cinematic pre-wedding and couples photo + film sessions in Edinburgh, London and beyond. 3 hours, photos and a short film, £550.', body, '/couples', P1('couples.hero')[0])
 
