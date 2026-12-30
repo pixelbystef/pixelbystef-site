@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Europe pre-wedding photography & films · pixelbystef</title>
+<meta name="description" content="Private pre-wedding photo and film shoots across Europe, on your own dates.">
+<meta property="og:title" content="Europe pre-wedding photography &amp; films · pixelbystef">
+<meta property="og:description" content="Private pre-wedding photo and film shoots across Europe, on your own dates.">
+<meta property="og:image" content="https://pixelbystef.com/assets/pw-lizz-jack-074.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pixelbystef.com/prewedindo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1a19'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23fbf9f6'%3Es%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>/* landing: the sceneries are the hero. Tap to pick. */
+.stage{position:relative;background:#0d0b0a;color:#fbf9f6;display:flex;flex-direction:column;height:calc(100vh - 106px);height:calc(100dvh - 106px);min-height:640px}
+.stage .hello{padding-block:clamp(18px,3.4vh,40px) clamp(14px,2.4vh,26px)}
+.stage h1{font-size:clamp(40px,4.4vw,72px)}
+.stage h1 em,.stage h2 em,.plan h2 em{color:#f0c9cf}
+.stage .lead{margin:8px 0 0;font-size:clamp(17px,1.4vw,20px);color:rgba(251,249,246,.92)}
+.stage button:focus-visible,.stage a:focus-visible,.plan :focus-visible{outline-color:#f0c9cf}
+.scroller{--side:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.scenes-row{flex:1;min-height:0;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding-inline:var(--side);scroll-padding-inline:var(--side)}
+.scenes-row::-webkit-scrollbar{display:none}
+.arrow{position:absolute;top:50%;z-index:2;height:54px;margin-top:-27px;padding:0 24px;border:0;border-radius:99px;background:#fbf9f6;color:var(--ink);font:500 16px var(--sans);cursor:pointer;box-shadow:0 6px 28px rgba(0,0,0,.45);transition:transform .3s,background .3s}
+.arrow:hover{background:#f0c9cf}
+.arrow.next{right:20px}.arrow.next:hover{transform:translateX(4px)}
+.arrow.prev{left:20px}.arrow.prev:hover{transform:translateX(-4px)}
+.arrow[hidden]{display:none}
+.track{height:3px;margin:14px var(--side) 0;border-radius:3px;background:rgba(251,249,246,.22)}
+.track b{display:block;height:100%;border-radius:3px;background:#f0c9cf}
+.scene{flex:0 0 clamp(210px,19vw,340px);scroll-snap-align:start;border-radius:4px;position:relative;overflow:hidden;border:0;padding:0;background:#1d1a19;color:#fff;text-align:left;cursor:pointer;font-family:inherit;animation:open 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n)*70ms)}
+@keyframes open{from{opacity:0;transform:translateY(40px)}}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,filter .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.scenes-row.picked .scene:not([aria-pressed=true]) img{opacity:.5;filter:grayscale(.7)}
+.scene:focus-visible{outline-offset:-5px}
+.scene[aria-pressed=true]:after{content:"";position:absolute;inset:0;border:3px solid #f0c9cf;border-radius:4px;pointer-events:none}
+.scene[aria-pressed=true] img{transform:scale(1.04)}
+@media (hover:hover){.scene:hover img{transform:scale(1.05)}.scenes-row.picked .scene:not([aria-pressed=true]):hover img{opacity:.9;filter:none}}
+.scene span{position:absolute;inset:auto 0 0;padding:70px 16px 16px;background:linear-gradient(transparent,rgba(13,11,10,.88));font-family:var(--serif);font-size:clamp(24px,2vw,32px);line-height:1.05}
+.scene i{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:400 17px/1 var(--sans);background:rgba(13,11,10,.55);box-shadow:inset 0 0 0 1px rgba(251,249,246,.6)}
+.scene i:before{content:"+"}.scene[aria-pressed=true] i{background:#fbf9f6;color:var(--ink)}.scene[aria-pressed=true] i:before{content:"\2713"}
+.bar .wrap{display:flex;align-items:center;gap:10px 28px;padding-block:18px}
+.bar h2{font-size:clamp(30px,3vw,44px);white-space:nowrap}
+.bar p{margin:0;flex:1;font-size:17px;line-height:1.4}
+.bar .btn{white-space:nowrap}
+/* packages: each price is a button that fills in the form */
+.pk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+.pk3 .pk{padding:clamp(20px,2.2vw,32px)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);font:500 16px var(--sans);cursor:pointer;transition:background .3s,color .3s}
+.opt b{font:400 clamp(26px,2.3vw,34px)/1 var(--serif)}
+.opt:hover,.opt[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+/* plan it together */
+.plan{background:#1d1a19;color:#fbf9f6;padding-block:clamp(56px,8vw,110px);scroll-margin-top:70px}
+.plan .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.plan h2{font-size:clamp(42px,5.4vw,80px)}
+.plan .side p{margin:16px 0 20px;color:rgba(251,249,246,.85)}
+.likes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.likes figure{margin:0;position:relative;animation:open .7s cubic-bezier(.2,.7,.2,1) both}
+.likes img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.likes figcaption{margin-top:6px;color:#fbf9f6;font-size:14px;line-height:1.3}
+.plan form{display:grid;gap:22px}
+.plan fieldset{border:0;margin:0;padding:0;min-width:0}
+.plan legend,.plan label>span{display:block;padding:0;margin-bottom:9px;font-size:16px;font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;cursor:pointer}
+.pills input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pills label>span{margin:0;padding:12px 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(251,249,246,.45);line-height:1.3;transition:background .3s,color .3s}
+.pills input:checked+span{background:#fbf9f6;color:var(--ink)}
+.pills input:focus-visible+span{outline:2px solid #f0c9cf;outline-offset:3px}
+.plan .txt::placeholder{color:rgba(251,249,246,.5)}
+.plan .txt{width:100%;height:52px;padding:0 16px;border:1px solid rgba(251,249,246,.45);border-radius:4px;background:transparent;color:#fbf9f6;font:400 17px var(--sans)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.total{margin:0;font-size:16px;min-height:26px}.total b{font:400 32px/1 var(--serif);margin-right:10px}
+.plan .btn{border:0;font-family:inherit;cursor:pointer;justify-self:start;padding:15px 30px}
+.plan .status{margin:0}
+.plan .status:empty{display:none}
+.plan .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pw-sent h2{margin-bottom:16px}.pw-sent p{margin:0;font-size:18px}
+.mock{margin-top:22px;white-space:pre-wrap;padding:20px;border-radius:4px;background:#fbf9f6;color:var(--ink);font:400 15px/1.6 var(--sans)}
+/* sections drift in as you scroll (only once the script is running) */
+.rise .in{opacity:0;transform:translateY(34px)}
+.rise .in.seen{opacity:1;transform:none;transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:860px){
+  .stage{height:auto;min-height:0}
+  .stage .hello{position:static;padding-block:32px 20px;background:none}
+  .stage h1{max-width:11ch}
+  .scroller{order:2;flex:none}
+  .scene{flex-basis:54vw;aspect-ratio:3/4.2}
+  .arrow{top:auto;bottom:0;height:46px;margin:0;padding:0 18px;box-shadow:none}.arrow.next{right:var(--gutter)}.arrow.prev{left:auto;right:148px}.arrow.prev span+span{display:none}
+  .track{margin:35px 212px 22px var(--gutter)}
+  .bar,.bar .wrap{display:contents}.bar h2{order:1;margin:0 var(--gutter) 14px;font-size:34px}.bar p{order:3;flex:none;margin:16px var(--gutter) 12px;font-size:16px}.bar .btn{order:4;align-self:flex-start;margin:0 var(--gutter) 28px}
+  .pk3,.plan .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.scene,.likes figure{animation:none}.scene,.scene img{transition-duration:.01s!important}.rise .in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav class="nav l" aria-label="Services"><a href="/weddings">Weddings</a><a href="/elopements">Elopements</a><a href="/proposals">Proposals</a><a href="/couples">Pre-wedding</a></nav>
+    <a class="logo" href="/">pixelby<em>stef</em></a>
+    <nav class="nav r" aria-label="More"><a href="/films">Films</a><a href="/about">About</a><a href="/faq">FAQ</a><a class="btn" href="/contact">Let's chat</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button></nav>
+  </div>
+  <div class="drawer" id="drawer"><nav class="wrap" aria-label="Mobile"><a href="/weddings">Weddings</a><a href="/elopements">Elopements</a><a href="/proposals">Proposals</a><a href="/couples">Pre-wedding</a><a href="/films">Films</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/contact">Let's chat</a></nav></div>
+</header>
+<main id="top">
+<section class="stage">
+  <div class="hello"><div class="wrap">
+    <h1>You've come far. Leave the rest to <em>me.</em></h1>
+    <p class="lead">Private pre-wedding shoots in Europe. Your dates, your way.</p>
+  </div></div>
+  <div class="scroller">
+    <div class="scenes-row" role="group" aria-label="Sceneries"><button class="scene" type="button" aria-pressed="false" data-scene="Lost in the old town" style="--n:0"><img src="/assets/pw-ian-shin-13.jpg" width="667" height="1000" alt="" style="object-position:32% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Lost in the old town</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Blossom season" style="--n:1"><img src="/assets/pw-chloe-owen-16.jpg" width="667" height="1000" alt="" style="object-position:50% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Blossom season</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="A castle fairytale" style="--n:2"><img src="/assets/pw-nicole-rilan-e7250.jpg" width="733" height="1100" alt="" style="object-position:50% 50%"><i aria-hidden="true"></i><span><span style="all:unset">A castle fairytale</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Sea breeze hugs" style="--n:3"><img src="/assets/pw-twirl.jpg" width="735" height="1100" alt="" style="object-position:48% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Sea breeze hugs</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="A walk in the woods" style="--n:4"><img src="/assets/pw-reden-vicky-forest.jpg" width="767" height="1150" alt="" style="object-position:55% 50%"><i aria-hidden="true"></i><span><span style="all:unset">A walk in the woods</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Big city romance" style="--n:5"><img src="/assets/pw-brenda-eduard-0808.jpg" width="735" height="1100" alt="" style="object-position:40% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Big city romance</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Quiet hills, just us" style="--n:6"><img src="/assets/pw-lizz-jack-074.jpg" width="767" height="1150" alt="" style="object-position:80% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Quiet hills, just us</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Cosy café mornings" style="--n:6"><img src="/assets/pw-ara-geordie-cafe.jpg" width="767" height="1150" alt="" style="object-position:55% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Cosy café mornings</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Dancing at sunset" style="--n:6"><img src="/assets/pw-nicole-rilan-e7138.jpg" width="733" height="1100" alt="" style="object-position:55% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Dancing at sunset</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Our secret garden" style="--n:6"><img src="/assets/pw-jojo-peter-9792.jpg" width="733" height="1100" alt="" style="object-position:55% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Our secret garden</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="A museum date" style="--n:6"><img src="/assets/pw-welton-mindy-2686.jpg" width="767" height="1150" alt="" style="object-position:50% 50%"><i aria-hidden="true"></i><span><span style="all:unset">A museum date</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Kisses by the lake" style="--n:6"><img src="/assets/pw-reden-vicky-lake.jpg" width="767" height="1150" alt="" style="object-position:45% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Kisses by the lake</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Christmas time" style="--n:6"><img src="/assets/pw-lauren-ino-christmas.jpg" width="767" height="1150" alt="" style="object-position:55% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Christmas time</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Once upon a ruin" style="--n:6"><img src="/assets/pw-weisheng-2892.jpg" width="733" height="1100" alt="" style="object-position:55% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Once upon a ruin</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Crunchy autumn leaves" style="--n:6"><img src="/assets/pw-albert-michelle-autumn.jpg" width="767" height="1150" alt="" style="object-position:50% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Crunchy autumn leaves</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Glasshouse sunshine" style="--n:6"><img src="/assets/pw-joe-juliet-1363.jpg" width="767" height="1150" alt="" style="object-position:60% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Glasshouse sunshine</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Riverside strolls" style="--n:6"><img src="/assets/pw-jae-niki-river.jpg" width="767" height="1150" alt="" style="object-position:60% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Riverside strolls</span></span></button><button class="scene" type="button" aria-pressed="false" data-scene="Under twinkling lights" style="--n:6"><img src="/assets/pw-welton-mindy-5.jpg" width="562" height="1000" alt="" style="object-position:50% 50%"><i aria-hidden="true"></i><span><span style="all:unset">Under twinkling lights</span></span></button></div>
+    <button class="arrow prev" type="button" hidden><span aria-hidden="true">&larr;</span> <span>Back</span></button>
+    <button class="arrow next" type="button"><span>More</span> <span aria-hidden="true">&rarr;</span></button>
+    <div class="track" aria-hidden="true"><b></b></div>
+  </div>
+  <div class="bar"><div class="wrap"><h2>What do you <em>like?</em></h2><p aria-live="polite"></p><a class="btn light" href="#plan">Let's plan it together</a></div></div>
+</section>
+<section class="packages" id="packages"><div class="wrap">
+  <div class="sec-head in"><h2>Pick a <em>package</em></h2></div>
+  <div class="pk3">
+  <article class="pk in"><div class="top"><h3>Half day</h3></div><div class="opts"><button class="opt" type="button" data-d="half" data-m="Photo"><span>Photo only</span><b>£650</b></button><button class="opt" type="button" data-d="half" data-m="Both"><span>Photo + film</span><b>£1,100</b></button></div><ul><li><span>4 hours</span></li><li><span>Edited photos</span></li><li><span>10 previews in 24 hours</span></li><li><span>Full gallery in 4 weeks</span></li></ul></article>
+  <article class="pk in"><div class="top"><h3>Full day</h3></div><div class="opts"><button class="opt" type="button" data-d="full" data-m="Photo"><span>Photo only</span><b>£1,100</b></button><button class="opt" type="button" data-d="full" data-m="Both"><span>Photo + film</span><b>£1,900</b></button></div><ul><li><span>8 hours, sunrise and sunset</span></li><li><span>150 edited photos</span></li><li><span>10 previews in 24 hours</span></li><li><span>Full gallery in 4 weeks</span></li></ul></article>
+  <article class="pk in"><div class="top"><h3>Two days</h3></div><div class="opts"><button class="opt" type="button" data-d="two" data-m="Photo"><span>Photo only</span><b>£1,600</b></button><button class="opt" type="button" data-d="two" data-m="Both"><span>Photo + film</span><b>£2,600</b></button></div><ul><li><span>One city or two</span></li><li><span>Edited photos from both days</span></li><li><span>10 previews in 24 hours</span></li><li><span>Full gallery in 4 weeks</span></li></ul></article>
+  </div>
+  <div class="pk-foot"><span>Crew travel is extra. You'll get the full price for your trip before you book.</span><span>A 50% non-refundable deposit holds your dates.</span></div>
+</div></section>
+<section class="wfilms"><div class="wrap"><div class="sec-head in"><h2>Pre-wedding <em>films</em></h2></div>
+  <div class="in"><div class="reels"><figure class="reel"><button class="play" type="button" data-yt="CmVtMepRHzc" aria-label="Play the film: A sunny day at Primrose Hill"><img src="https://i.ytimg.com/vi/CmVtMepRHzc/maxresdefault.jpg" onerror="this.onerror=null;this.src=&#39;https://i.ytimg.com/vi/CmVtMepRHzc/hqdefault.jpg&#39;" alt="Still from the film: A sunny day at Primrose Hill" loading="lazy" width="1280" height="720"><span class="btn-p"></span></button><figcaption><b>A sunny day at Primrose Hill</b><i>Pre-wedding film · 1:47</i></figcaption></figure><figure class="reel"><button class="play" type="button" data-yt="TU2_6s_62qI" aria-label="Play the film: The galleries, the streets, and everything in between"><img src="https://i.ytimg.com/vi/TU2_6s_62qI/maxresdefault.jpg" onerror="this.onerror=null;this.src=&#39;https://i.ytimg.com/vi/TU2_6s_62qI/hqdefault.jpg&#39;" alt="Still from the film: The galleries, the streets, and everything in between" loading="lazy" width="1280" height="720"><span class="btn-p"></span></button><figcaption><b>The galleries, the streets, and everything in between</b><i>Pre-wedding film · 0:58</i></figcaption></figure></div></div></div></section>
+<section class="plan" id="plan"><div class="wrap">
+  <div class="side"><h2>Let's plan it <em>together.</em></h2><p></p><div class="likes"></div></div>
+  <div><form class="enquiry-pw" action="/api/enquiry" method="post">
+    <fieldset><legend>How long?</legend><div class="pills"><label><input type="radio" name="duration" value="half" required><span>Half day</span></label><label><input type="radio" name="duration" value="full" required><span>Full day</span></label><label><input type="radio" name="duration" value="two" required><span>2 days</span></label></div></fieldset>
+    <fieldset><legend>Photo or film?</legend><div class="pills"><label><input type="radio" name="medium" value="Photo" required><span>Photo only</span></label><label><input type="radio" name="medium" value="Both" required><span>Photo + film</span></label></div></fieldset>
+    <div class="two"><label><span>Your names</span><input class="txt" name="names" required maxlength="120" autocomplete="name"></label>
+    <label><span>WhatsApp number</span><input class="txt" name="phone" type="tel" required maxlength="40" autocomplete="tel"></label></div>
+    <div class="two"><label><span>When? (optional)</span><input class="txt" name="date" maxlength="80" placeholder="April 2027"></label>
+    <label><span>Where? (optional)</span><input class="txt" name="place" maxlength="120"></label></div>
+    <input type="hidden" name="type" value="Pre-wedding / couples"><input type="hidden" name="source" value="The /prewedindo page"><input type="hidden" name="message" value="">
+    <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+    <p class="total" aria-live="polite"></p>
+    <button class="btn light" type="submit">Send it</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form><div class="mock" role="status" hidden></div></div>
+</div></section>
+<script>document.querySelectorAll('.reel .play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);});});</script><script>(function(){
+var M=document.getElementById('top'),F=M.querySelector('.plan form');
+function q(s){return M.querySelector(s);} function all(s){return [].slice.call(M.querySelectorAll(s));}
+var PRICE={half:{Photo:'650',Both:'1,100'},full:{Photo:'1,100',Both:'1,900'},two:{Photo:'1,600',Both:'2,600'}},
+    LONG={half:'Half day',full:'Full day',two:'2 days'};
+function val(n){var e=F.querySelector('[name='+n+']:checked');return e?e.value:'';}
+function go(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
+function draw(){
+  var on=all('.scene[aria-pressed=true]'),names=on.map(function(b){return b.querySelector('span span').textContent;});
+  q('.scenes-row').classList.toggle('picked',on.length>0);
+  q('.bar p').textContent=on.length?names.join(', '):'Tap as many as you like.';
+  // copy the picks into the form
+  var box=q('.likes'),have={};
+  [].slice.call(box.children).forEach(function(f){if(on.some(function(b){return b.dataset.scene===f.dataset.k;}))have[f.dataset.k]=f;else f.remove();});
+  on.forEach(function(b,i){var f=have[b.dataset.scene];
+    if(!f){f=document.createElement('figure');f.dataset.k=b.dataset.scene;var im=b.querySelector('img').cloneNode();im.alt='';f.append(im,document.createElement('figcaption'));}
+    f.lastChild.textContent=names[i];if(box.children[i]!==f)box.insertBefore(f,box.children[i]||null);});
+  q('.side p').textContent=on.length?'You like these. I\u2019ll plan around them.':'No picks yet? No problem. We\u2019ll find it together.';
+  var d=val('duration'),m=val('medium');
+  all('.opt').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d===d&&b.dataset.m===m);});
+  var t=q('.total');t.textContent='';
+  if(d&&m){var b=document.createElement('b');b.textContent='\u00A3'+PRICE[d][m];t.append(b,'plus crew travel');}
+  F.elements.message.value='Likes: '+(on.map(function(b){return b.dataset.scene;}).join(', ')||'no picks yet')+
+    '\nDuration: '+(LONG[d]||'')+'\nPackage: '+(m==='Both'?'Photo + film':m)+(d&&m?'\nPrice shown: \u00A3'+PRICE[d][m]+' plus crew travel':'');}
+all('.scene').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw();});});
+// sideways scroll: arrows, progress line, and one small nudge so people see that it moves
+var R=q('.scenes-row'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function track(){var max=R.scrollWidth-R.clientWidth,x=R.scrollLeft;
+  q('.track b').style.width=Math.min(100,(x+R.clientWidth)/R.scrollWidth*100)+'%';
+  q('.prev').hidden=x<30;q('.next').hidden=x>max-30;}
+function slide(d){R.scrollBy({left:d*Math.max(R.clientWidth*.75,220),behavior:calm?'auto':'smooth'});}
+q('.next').addEventListener('click',function(){slide(1);});q('.prev').addEventListener('click',function(){slide(-1);});
+R.addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
+if(!calm)setTimeout(function(){if(R.scrollLeft>0)return;R.style.scrollSnapType='none';R.scrollTo({left:110,behavior:'smooth'});
+  setTimeout(function(){if(R.scrollLeft<=112)R.scrollTo({left:0,behavior:'smooth'});setTimeout(function(){R.style.scrollSnapType='';},700);},650);},1700);
+all('.opt').forEach(function(b){b.addEventListener('click',function(){
+  F.querySelector('[name=duration][value='+b.dataset.d+']').checked=true;F.querySelector('[name=medium][value='+b.dataset.m+']').checked=true;draw();go(q('#plan'));});});
+q('.bar .btn').addEventListener('click',function(e){e.preventDefault();go(q('#plan'));});
+F.addEventListener('change',draw);
+draw();
+// the draft only shows what would be emailed; the real page sends it
+if(window.PW_DRAFT)F.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();draw();
+  var m=F.nextElementSibling;m.hidden=false;m.textContent='Draft only, nothing was sent. Stefan would get:\n\nNames: '+F.elements.names.value+'\nPhone: '+F.elements.phone.value+(F.elements.date.value.trim()?'\nWhen: '+F.elements.date.value.trim():'')+(F.elements.place.value.trim()?'\nWhere: '+F.elements.place.value.trim():'')+'\n'+F.elements.message.value;
+  m.scrollIntoView({behavior:'smooth',block:'nearest'});});
+else F.addEventListener('submit',function(e){e.preventDefault();draw();
+  var btn=q('.plan [type=submit]'),s=q('.plan .status');btn.disabled=true;btn.textContent='Sending\u2026';s.textContent='';
+  fetch(F.action,{method:'POST',body:new FormData(F),headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{ok:false};});}).then(function(j){
+    if(!j.ok)throw new Error(j.error||'');
+    var w=document.createElement('div');w.className='pw-sent';w.setAttribute('role','status');w.innerHTML='<h2>Got it! I\u2019m already a little <em>excited.</em></h2><p>I\u2019ll message you on WhatsApp within 48 hours.</p>';
+    F.replaceWith(w);w.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+  }).catch(function(err){btn.disabled=false;btn.textContent='Send it';
+    s.textContent=(err.message&&err.message.indexOf('Please')===0)?err.message:'That didn\u2019t send. Please try again, or email me at pixelbystef@gmail.com.';});});
+if('IntersectionObserver' in window){M.classList.add('rise');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});},{threshold:.08});
+  all('.in').forEach(function(e){io.observe(e);});}
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap" style="display:block">
+    <div class="cols4">
+      <div><h4>pixelby<em style="color:var(--rose)">stef</em></h4><p>Cinematic photos and films for couples who'd rather laugh than pose. Edinburgh, London and wherever you are.</p></div>
+      <div><h4>Work</h4><a href="/weddings">Weddings</a><a href="/elopements">Elopements</a><a href="/proposals">Proposals</a><a href="/couples">Pre-wedding &amp; couples</a></div>
+      <div><h4>More</h4><a href="/films">Films</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+      <div><h4>Say hi</h4><a href="https://www.instagram.com/pixelbystef/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@pixelbystef" target="_blank" rel="noopener">YouTube</a><span class="email">pixelbystef@gmail.com</span></div>
+    </div>
+    <span class="mono">© 2026 pixelbystef · Stefan Wijaya</span>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),d=document.getElementById('drawer');if(b&&d){b.addEventListener('click',function(){var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});}
+var f=document.querySelector('form.enquiry');if(!f)return;var s=f.querySelector('.status'),btn=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;btn.disabled=true;btn.textContent='Sending…';s.className='status';s.textContent='';
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){
+if(j&&j.ok){var w=document.createElement('div');w.className='sent';w.innerHTML='<p class="mono" style="color:var(--rose)">Message sent</p><h2>Got it! I\u2019m already a little <em>excited.</em></h2><p>I\u2019ll reply within 48 hours. In the meantime, have a nosy at the <a href="/films">films</a> or say hi on <a href="https://www.instagram.com/pixelbystef/" target="_blank" rel="noopener">Instagram</a>.</p>';f.replaceWith(w);w.scrollIntoView({behavior:'smooth',block:'center'});}
+else{throw new Error((j&&j.error)||'fail')}}).catch(function(err){btn.disabled=false;btn.textContent='Send it';s.className='status err';s.textContent=(err&&err.message&&err.message!=='fail'&&err.message.length<140?err.message+' ':'')+'Something went wrong on my side. Please email me at pixelbystef@gmail.com and I\u2019ll get back to you.';});});})();
+</script>
+</body>
+</html>

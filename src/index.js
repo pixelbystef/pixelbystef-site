@@ -31,7 +31,7 @@ async function sendRaw(env, { subject, text, html, replyName, replyEmail }) {
   const raw = [
     `From: ${encWord(FROM.name)} <${FROM.email}>`,
     `To: <${TO}>`,
-    `Reply-To: ${encWord(replyName)} <${replyEmail}>`,
+    ...(replyEmail ? [`Reply-To: ${encWord(replyName)} <${replyEmail}>`] : []),
     `Subject: ${encWord(subject)}`,
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${crypto.randomUUID()}@pixelbystef.com>`,
@@ -94,8 +94,10 @@ async function handleEnquiry(request, env) {
     message: String(get("message") ?? "").trim().slice(0, 5000),
   };
 
-  if (!f.names || !f.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) {
-    return reply(request, 400, { ok: false, error: "Please add your names, a valid email and a short message." });
+  // An email is needed unless they left a phone number instead (the /prewedindo form only asks for WhatsApp).
+  const canReply = f.email ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email) : f.phone.replace(/\D/g, "").length >= 6;
+  if (!f.names || !f.message || !canReply) {
+    return reply(request, 400, { ok: false, error: f.email || !f.phone ? "Please add your names, a valid email and a short message." : "Please add your names and a full phone number." });
   }
 
   const rows = [
@@ -109,9 +111,11 @@ async function handleEnquiry(request, env) {
     ["Found me via", f.source],
   ].filter(([, v]) => v);
 
+  const howToReply = f.email ? "Hit reply to answer them directly." : `They left no email, so reply by WhatsApp or phone: ${f.phone}`;
+  const sentFrom = `Sent from the ${f.email ? "contact form on pixelbystef.com" : "pixelbystef.com website"}. ${howToReply}`;
   const text =
     rows.map(([k, v]) => `${k}: ${v}`).join("\n") +
-    `\n\nTheir story:\n${f.message}\n\n— Sent from the contact form on pixelbystef.com. Hit reply to answer them directly.`;
+    `\n\nTheir story:\n${f.message}\n\n— ${sentFrom}`;
 
   const htmlBody = `<div style="font-family:Georgia,serif;max-width:600px">
 <h2 style="font-weight:normal">New enquiry: ${esc(f.type || "enquiry")}</h2>
@@ -120,7 +124,7 @@ ${rows.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6f6863">${e
 </table>
 <h3 style="font-weight:normal;margin-top:24px">Their story</h3>
 <p style="font-family:Arial,sans-serif;font-size:15px;white-space:pre-wrap">${esc(f.message)}</p>
-<p style="font-family:Arial,sans-serif;font-size:12px;color:#6f6863">Sent from the contact form on pixelbystef.com. Hit reply to answer them directly.</p>
+<p style="font-family:Arial,sans-serif;font-size:12px;color:#6f6863">${esc(sentFrom)}</p>
 </div>`;
 
   const subject = `New enquiry: ${f.type || "enquiry"} · ${f.names}${f.date ? " · " + f.date : ""}`;
@@ -129,7 +133,7 @@ ${rows.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6f6863">${e
     await env.EMAIL.send({
       to: TO,
       from: FROM,
-      replyTo: { email: f.email, name: f.names },
+      ...(f.email ? { replyTo: { email: f.email, name: f.names } } : {}),
       subject,
       text,
       html: htmlBody,
